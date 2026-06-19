@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Price Grid Creator</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="app-shell">
+    <section class="work-area" aria-labelledby="page-title">
+        <div class="topbar">
+            <div>
+                <p class="eyebrow">Price Grid Creator</p>
+                <h1 id="page-title">Price Grid</h1>
+            </div>
+            <div class="api-pill" id="apiStatus" aria-live="polite">Loading API</div>
+        </div>
+
+        <div class="controls" aria-label="Grid filters">
+            <label>
+                <span>Height</span>
+                <select id="heightFilter"></select>
+            </label>
+            <label>
+                <span>Width</span>
+                <select id="widthFilter"></select>
+            </label>
+            <button class="secondary-action" id="clearFilters" type="button">Clear</button>
+        </div>
+
+        <div class="error-panel" id="errorPanel" hidden>
+            <span id="errorText"></span>
+            <button type="button" id="retryButton">Retry</button>
+        </div>
+
+        <div class="table-frame" id="tableFrame" aria-live="polite"></div>
+    </section>
+</main>
+
+<dialog class="editor-dialog" id="priceDialog">
+    <form method="dialog" class="editor-form" id="priceForm">
+        <div>
+            <p class="eyebrow">Update Price</p>
+            <h2 id="dialogTitle">Price</h2>
+        </div>
+        <label>
+            <span>Price</span>
+            <input id="priceInput" name="price" type="number" min="0" step="1" required>
+        </label>
+        <p class="form-error" id="formError" hidden></p>
+        <div class="dialog-actions">
+            <button class="secondary-action" value="cancel" type="button" id="cancelEdit">Cancel</button>
+            <button class="primary-action" value="default" type="submit">Save</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
